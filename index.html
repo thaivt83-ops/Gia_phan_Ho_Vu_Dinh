@@ -1,0 +1,252 @@
+<style>
+  :root{
+    --bg:#F6F1E4;
+    --ink:#2B1D14;
+    --ink-soft:#6B5847;
+    --bark:#6E4A2E;
+    --bark-dark:#4A2F1C;
+    --bark-light:#9C6B3F;
+    --leaf:#4F7A3E;
+    --leaf-dark:#365429;
+    --leaf-light:#DCE9CC;
+    --card:#FFFDF6;
+    --gold:#9C7A2E;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; }
+  #root {
+    font-family: "Noto Serif", Georgia, "Times New Roman", serif;
+    background: linear-gradient(180deg, #F9F5E9 0%, #F1E9D4 100%);
+    color: var(--ink);
+    padding: 24px 12px 40px;
+    line-height:1.5;
+    position:relative;
+  }
+  h1.title { text-align:center; font-size:22px; font-weight:700; margin:0 0 2px; color: var(--leaf-dark); }
+  .subtitle { text-align:center; font-size:12.5px; color: var(--ink-soft); margin:0 0 6px; font-style: italic; }
+  .toolbar { display:flex; justify-content:center; gap:10px; margin: 14px 0 6px; flex-wrap:wrap; }
+  .toolbar button {
+    font-family: inherit; font-size:12px; padding:6px 14px; border-radius:14px;
+    border:1px solid var(--bark-light); background: var(--card); color: var(--bark); cursor:pointer;
+  }
+  .toolbar button:hover { background: var(--leaf-light); }
+  .search-box { max-width:380px; margin:10px auto 4px; text-align:center; }
+  .search-box input {
+    width:100%; font-family:inherit; font-size:13px; padding:7px 12px; border-radius:14px;
+    border:1px solid var(--bark-light); background:var(--card);
+  }
+  .crown-wrap { text-align:center; margin: 4px 0 10px; }
+  .crown-label { font-size:11.5px; color:var(--leaf-dark); letter-spacing:1px; margin-top:2px; }
+  .trunk-col { position:relative; max-width:900px; margin:0 auto; }
+  .trunk-line {
+    position:absolute; left:50%; top:0; bottom:0; width:14px; transform: translateX(-50%);
+    background: linear-gradient(90deg, var(--bark-dark), var(--bark) 40%, var(--bark-light) 55%, var(--bark) 70%, var(--bark-dark));
+    border-radius:8px; z-index:0;
+  }
+  .gen-band { position:relative; z-index:1; padding: 18px 0 26px; }
+  .gen-label-wrap { display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:14px; }
+  .gen-ring {
+    width:30px; height:30px; border-radius:50%; background: var(--leaf-dark); color:#F3F1E0;
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+    border: 2px solid var(--bark-light);
+  }
+  .gen-title { font-size:14.5px; font-weight:700; color: var(--bark-dark); background:var(--leaf-light); padding:3px 12px; border-radius:12px; }
+  .branch-row { display:flex; flex-wrap:wrap; justify-content:center; gap: 22px 16px; }
+  .cluster { display:flex; flex-direction:column; align-items:center; }
+  .leaf-card {
+    position:relative; background: var(--card); border: 1px solid var(--leaf);
+    border-radius: 4px 16px 16px 16px; padding: 8px 12px; min-width:180px; max-width:240px;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+  }
+  .leaf-card::before {
+    content:""; position:absolute; left:-6px; top:8px; width:0; height:0;
+    border-top:5px solid transparent; border-bottom:5px solid transparent; border-right:6px solid var(--leaf);
+  }
+  .name-row { display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; cursor:pointer; }
+  .name { font-weight:700; font-size:14px; color:var(--ink); }
+  .role { font-size:11px; color:var(--gold); font-style:italic; }
+  .spouse-tag {
+    display:inline-block; font-size:10.5px; background: var(--leaf-light); color: var(--leaf-dark);
+    border-radius:8px; padding:1px 7px; margin-top:4px; margin-right:4px;
+  }
+  .meta { display:none; margin-top:5px; font-size:11.5px; color:var(--ink-soft); border-top:1px dashed var(--leaf); padding-top:5px; }
+  .meta.show { display:block; }
+  .meta div { margin:1px 0; }
+  .root-wrap { text-align:center; margin-top: 6px; }
+  .root-label { font-size:11.5px; color:var(--bark-dark); letter-spacing:1px; margin-top:2px; }
+  .footer-note { max-width:700px; margin:22px auto 0; font-size:11px; color:var(--ink-soft); text-align:center; }
+</style>
+
+<div id="root">
+  <h1 class="title">Cây gia phả họ Vũ Đình</h1>
+  <p class="subtitle">Vẽ theo hình dáng một cái cây — gốc rễ là Đời 1, ngọn cây là Đời 6</p>
+
+  <div class="search-box">
+    <input id="search" type="text" placeholder="Tìm tên trong gia phả…" oninput="onSearch(this.value)">
+  </div>
+  <div class="toolbar">
+    <button onclick="expandAll()">Mở tất cả chi tiết</button>
+    <button onclick="collapseAll()">Thu gọn tất cả</button>
+  </div>
+
+  <div class="root-wrap">
+    <svg width="120" height="46" viewBox="0 0 120 46" role="img"><title>Rễ cây</title>
+      <path d="M60 2 C60 14 40 12 30 26 M60 2 C60 14 80 12 90 26 M60 2 C60 16 60 20 60 34" stroke="#6E4A2E" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="60" cy="4" rx="10" ry="4" fill="#9C6B3F"/>
+    </svg>
+    <div class="root-label">GỐC — ĐỜI 1</div>
+  </div>
+
+  <div class="trunk-col">
+    <div class="trunk-line"></div>
+    <div id="tree-container"></div>
+  </div>
+
+  <div class="crown-wrap">
+    <svg width="160" height="70" viewBox="0 0 160 70" role="img"><title>Ngọn cây</title>
+      <ellipse cx="80" cy="34" rx="60" ry="30" fill="#DCE9CC" stroke="#4F7A3E" stroke-width="2"/>
+      <ellipse cx="50" cy="26" rx="22" ry="16" fill="#c9deb1" opacity="0.7"/>
+      <ellipse cx="110" cy="26" rx="22" ry="16" fill="#c9deb1" opacity="0.7"/>
+      <ellipse cx="80" cy="46" rx="26" ry="16" fill="#c9deb1" opacity="0.6"/>
+    </svg>
+    <div class="crown-label">NGỌN — ĐỜI 6</div>
+  </div>
+
+  <p class="footer-note">Sơ đồ hệ thống hóa từ bảng dữ liệu mới nhất bạn cung cấp. Bấm vào tên để xem chi tiết (năm sinh, ngày mất, thọ, ngày giỗ), bấm nút phía trên để mở/thu gọn toàn bộ.</p>
+</div>
+
+<script>
+function P(name, role, meta, spouses) {
+  return { name, role: role||"", meta: meta||[], spouses: spouses||[] };
+}
+function S(label, name, meta) { return { label, name, meta: meta||[] }; }
+
+// ---- Đời 1 ----
+const gen1 = [
+  P("Cụ Tổ Vũ Đình", "Thủy tổ", ["Quê quán: Thái Xuyên, Thái Thụy, Thái Bình", "Ngày giỗ (âm lịch): 07/11", "An táng: Khu đình làng cũ"]),
+  P("Cụ Tổ Bà", "", ["Ngày giỗ (âm lịch): 07/4", "An táng: Nghĩa trang Gò Đồi"])
+];
+
+// ---- Đời 2 ----
+const gen2 = [
+  P("Cụ ông Vũ Đình Nhi", "Con Cụ Tổ Vũ Đình", ["Ngày giỗ (âm lịch): 16/2", "An táng: Nghĩa trang Gò Đồi"]),
+  P("Cụ bà Giang Thị Nhủ", "Vợ cụ Vũ Đình Nhi", ["Ngày giỗ (âm lịch): 16/2", "An táng: Nghĩa trang Gò Đồi"]),
+  P("Cụ bà Nguyễn Thị Kính", "Vợ cụ Vũ Đình Nhi", ["Mất (âm lịch): 18/04/1993", "Thọ: 79 tuổi", "Ngày giỗ (âm lịch): 18/4", "An táng: Nghĩa trang Gò Đồi"])
+];
+
+// ---- Đời 3 ----
+const gen3 = [
+  P("Ông Vũ Xuân Thập", "Con cụ Vũ Đình Nhi và Nguyễn Thị Kính", ["Sinh: 1936", "Mất (âm lịch): 08/5/2003", "Thọ: 67 tuổi", "Ngày giỗ (âm lịch): 08/5", "An táng: Nghĩa trang Gò Đồi"]),
+  P("Ông Vũ Hồng Thuận", "Con cụ Vũ Đình Nhi và Nguyễn Thị Kính", ["An táng: Nghĩa trang Thủy Nguyên, Hải Phòng"]),
+  P("Bà Nguyễn Thị Tứ", "Vợ cả ông Vũ Xuân Thập", ["Sinh: 1925", "Mất (âm lịch): 17/03/2008", "Ngày giỗ (âm lịch): 17/3", "An táng: Nghĩa trang Gò Đồi"]),
+  P("Bà Nguyễn Thị Mùi", "Vợ 2 ông Vũ Xuân Thập", ["Sinh: 1939", "Ngày giỗ (âm lịch): 20/3", "An táng: Nghĩa trang Gò Đồi"]),
+  P("Bà Vũ Thị Tâm", "Vợ ông Vũ Hồng Thuận")
+];
+
+// ---- Đời 4 ----
+const gen4 = [
+  // con của Vũ Xuân Thập & Nguyễn Thị Tứ
+  P("Vũ Xuân Bách", "Con trai 1 (ông Thập & bà Tứ)", ["Sinh: 1954"]),
+  P("Phạm Thị Cận", "Vợ Vũ Xuân Bách", ["Sinh: 1958"]),
+  P("Ông Vũ Cò", "Con trai 2 (ông Thập & bà Tứ) — đã mất", ["Đã mất (không nhớ ngày giỗ)", "An táng: mất mộ"]),
+  P("Vũ Xuân Thạp", "Con trai 3 (ông Thập & bà Tứ)", ["Sinh: 1963"]),
+  P("Thím Đào", "Vợ cả Vũ Xuân Thạp", ["An táng: Nghĩa trang Hà Trung, Thanh Hóa"]),
+  P("Nguyễn Thị Sâm", "Vợ trẻ Vũ Xuân Thạp", ["Sinh: 1967"]),
+  // con của Vũ Xuân Thập & Nguyễn Thị Mùi
+  P("Ông Vũ Thắng", "Con trai 5 (ông Thập & bà Mùi)", ["Sinh: 1982", "Mất: 1982", "Đã mất (không nhớ ngày giỗ)", "An táng: mất mộ"]),
+  P("Vũ Thị Xuân Hương", "Con gái (ông Thập & bà Mùi)", ["Sinh: 1974"]),
+  P("Đặng Vĩnh Thọ", "Chồng Vũ Thị Xuân Hương", ["Sinh: 1972"]),
+  P("Vũ Tiến Đạt", "Con trai 4 (ông Thập & bà Mùi)", ["Sinh: 1975"]),
+  // con của Vũ Hồng Thuận & Vũ Thị Tâm
+  P("Vũ Xuân Hùng", "Con trai (ông Thuận & bà Tâm)", ["Sinh: 1972"]),
+  P("Vũ Thị Thanh", "Con gái 1 (ông Thuận & bà Tâm)", ["Sinh: 1974"]),
+  P("Vũ Thị Thủy", "Con gái 2 (ông Thuận & bà Tâm)", ["Sinh: 1976"])
+];
+
+// ---- Đời 5 ----
+const gen5 = [
+  // con của Vũ Xuân Bách & Phạm Thị Cận
+  P("Vũ Tiến Hưng", "Con trai 1 (ông Bách & bà Cận)", ["Sinh: 25/01/1981"]),
+  P("Trần Bích Ngọc", "Vợ 2 Vũ Tiến Hưng"),
+  P("Vũ Tiến Thái", "Con trai 2 (ông Bách & bà Cận)", ["Sinh: 06/01/1983"]),
+  P("Vũ Thanh Bình", "Vợ Vũ Tiến Thái", ["Sinh: 30/12/1986"]),
+  // con của Vũ Xuân Thạp & Nguyễn Thị Sâm
+  P("Vũ Thị Thu Trang", "Con gái (ông Thạp & bà Sâm)", ["Sinh: 03/03/1997"]),
+  P("Đỗ Tuấn Linh", "Chồng Vũ Thị Thu Trang", ["Sinh: 1996"]),
+  // con của Vũ Thị Xuân Hương & Đặng Vĩnh Thọ
+  P("Đặng Thị Thu Hà", "Con gái (bà Hương & ông Thọ)", ["Sinh: 1999"]),
+  P("Đặng Bình Mạnh", "Con trai (bà Hương & ông Thọ)", ["Sinh: 2007"]),
+  // con của Vũ Tiến Đạt
+  P("Vũ Lan Anh", "Con gái (ông Đạt & bà Hoa)", ["Sinh: 2004"]),
+  P("Vũ Mai Tùng", "Con trai 1 (ông Đạt & bà Quỳnh)", ["Sinh: 2004"]),
+  P("Vũ Duy Thông", "Con trai 2 (ông Đạt & bà Quỳnh)", ["Sinh: 2007"])
+];
+
+// ---- Đời 6 ----
+const gen6 = [
+  // con của Vũ Tiến Hưng
+  P("Vũ Minh Đức", "Con trai 1 (ông Hưng & bà Đào Huyền Trang)", ["Sinh: 22/07/2012"]),
+  P("Vũ Đình Vũ", "Con trai 2 (ông Hưng & bà Đào Huyền Trang)", ["Sinh: 26/08/2013"]),
+  P("Vũ Trí Hiếu", "Con trai 3 (ông Hưng & bà Trần Bích Ngọc)", ["Sinh: 15/01/2024"]),
+  P("Vũ Tú Linh", "Con gái (ông Hưng & bà Trần Bích Ngọc)", ["Sinh: 08/03/2026"]),
+  // con của Vũ Tiến Thái & Vũ Thanh Bình
+  P("Vũ Thái Anh", "Con trai (ông Thái & bà Bình)", ["Sinh: 28/01/2010"]),
+  P("Vũ Khánh Băng", "Con gái (ông Thái & bà Bình)", ["Sinh: 06/01/2013"]),
+  // con của Vũ Thị Thu Trang & Đỗ Tuấn Linh
+  P("Đỗ Vũ Linh Đan", "Con gái cả (bà Trang & ông Linh)", ["Sinh: 2021"]),
+  P("Đỗ Vũ Đan Nguyên", "Con trai (bà Trang & ông Linh)"),
+  P("Đỗ Vũ", "Con gái (bà Trang & ông Linh)", ["Sinh: 14/03/2026"])
+];
+
+const genList = [
+  { num:1, title:"Đời 1 — Thế hệ Tổ", people: gen1 },
+  { num:2, title:"Đời 2", people: gen2 },
+  { num:3, title:"Đời 3", people: gen3 },
+  { num:4, title:"Đời 4", people: gen4 },
+  { num:5, title:"Đời 5", people: gen5 },
+  { num:6, title:"Đời 6 — Thế hệ cháu chắt", people: gen6 }
+];
+
+let nodeId = 0;
+function personCard(person) {
+  nodeId++;
+  const id = "n" + nodeId;
+  const metaLines = (person.meta || []).map(m => `<div>${m}</div>`).join("");
+  return `
+    <div class="cluster" data-name="${person.name.toLowerCase()}">
+      <div class="leaf-card">
+        <div class="name-row" onclick="toggleMeta('${id}')">
+          <span class="name">${person.name}</span>
+          ${person.role ? `<span class="role">· ${person.role}</span>` : ""}
+        </div>
+        <div class="meta" id="meta-${id}">${metaLines || "<div>Chưa có thông tin bổ sung</div>"}</div>
+      </div>
+    </div>
+  `;
+}
+
+const container = document.getElementById("tree-container");
+genList.forEach(g => {
+  const band = document.createElement("div");
+  band.className = "gen-band";
+  band.innerHTML = `
+    <div class="gen-label-wrap">
+      <div class="gen-ring">${g.num}</div>
+      <div class="gen-title">${g.title}</div>
+    </div>
+    <div class="branch-row">${g.people.map(p => personCard(p)).join("")}</div>
+  `;
+  container.appendChild(band);
+});
+
+function toggleMeta(id) { document.getElementById("meta-" + id).classList.toggle("show"); }
+function expandAll() { document.querySelectorAll(".meta").forEach(el => el.classList.add("show")); }
+function collapseAll() { document.querySelectorAll(".meta").forEach(el => el.classList.remove("show")); }
+function onSearch(q) {
+  const query = q.trim().toLowerCase();
+  document.querySelectorAll(".cluster").forEach(el => {
+    const name = el.getAttribute("data-name");
+    el.style.opacity = (!query || name.includes(query)) ? "1" : "0.2";
+  });
+}
+</script>
